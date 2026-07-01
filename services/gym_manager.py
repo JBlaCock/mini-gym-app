@@ -68,3 +68,8 @@ class GymManager:
         completed_sessions = [session for session in self.sessions if session.completed]
 
         return len(completed_sessions)
+
+    def client_count(self):
+        """Return the number of clients in the system."""
+
+        return len(self.clients)

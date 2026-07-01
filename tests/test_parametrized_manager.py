@@ -123,3 +123,16 @@ def test_completed_session_count_returns_correct_count(populated_manager):
 
     # Assert
     assert completed_session_count == expected_completed_session_count
+
+
+def test_client_count_returns_correct_count(populated_manager):
+    """Verify that client_count() returns the correct count for clients."""
+
+    # Arrange
+    expected_value = 3
+
+    # Act
+    client_count = populated_manager.client_count()
+
+    # Assert
+    assert client_count == expected_value
