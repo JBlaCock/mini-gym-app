@@ -1,0 +1,28 @@
+"""Trainer model."""
+
+
+class Trainer:
+    """Represent a trainer."""
+
+    def __init__(self, trainer_id, name):
+        """Initialize a trainer."""
+        self.trainer_id = trainer_id
+        self.name = name
+
+    def summary(self):
+        """Return trainer summary."""
+        return f"{self.trainer_id} | {self.name}"
+
+    def to_dict(self):
+        """Transform a Trainer instance into a dictionary."""
+
+        return {
+            "trainer_id": self.trainer_id,
+            "name": self.name,
+        }
+
+    @staticmethod
+    def from_dict(trainer_data):
+        """Convert a dictionary into a Trainer instance."""
+
+        return Trainer(trainer_data["trainer_id"], trainer_data["name"])

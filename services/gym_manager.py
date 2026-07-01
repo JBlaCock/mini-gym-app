@@ -1,0 +1,63 @@
+"""Gym manager."""
+
+from models.client import Client
+from models.session import Session
+
+
+class GymManager:
+    """Manage clients and sessions."""
+
+    def __init__(self):
+        """Initialize manager."""
+        self.clients = []
+        self.sessions = []
+        self.trainers = []
+
+    def add_client(self, client):
+        """Add a client."""
+        self.clients.append(client)
+
+    def add_session(self, session):
+        """Add a session."""
+        self.sessions.append(session)
+
+    def find_client(self, client_id):
+        """Find client by ID."""
+        return next(
+            (client for client in self.clients if client.client_id == client_id),
+            None,
+        )
+
+    def find_session(self, session_id):
+        """Find session by ID."""
+        return next(
+            (session for session in self.sessions if session.session_id == session_id),
+            None,
+        )
+
+    def assign_session(self, client_id, session_id):
+        """Assign a session to a client."""
+
+        client = self.find_client(client_id)
+        session = self.find_session(session_id)
+
+        if client is None:
+            raise ValueError("Client not found.")
+
+        if session is None:
+            raise ValueError("Session not found.")
+
+        client.add_session(session)
+
+    def add_trainer(self, trainer):
+        """Add a trainer."""
+
+        self.trainers.append(trainer)
+
+    def find_trainer(self, trainer_id):
+        """Find trainer by ID."""
+
+        return next(
+            (trainer for trainer in self.trainers if trainer.trainer_id == trainer_id),
+            None,
+        )

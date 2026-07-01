@@ -1,0 +1,18 @@
+{
+    "clients": [
+        {
+            "client_id": 1,
+            "name": "John",
+            "sessions": [
+                1
+            ]
+        }
+    ],
+    "sessions": [
+        {
+            "session_id": 1,
+            "title": "Legs",
+            "completed": false
+        }
+    ]
+}

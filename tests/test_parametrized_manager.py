@@ -1,0 +1,108 @@
+"""This module defines tests for the GymManager class."""
+
+import pytest
+
+
+@pytest.mark.parametrize(
+    "client_id, expected_value",
+    [
+        (1, "John"),
+        (2, "Sarah"),
+        (3, "Mike"),
+    ],
+)
+def test_find_client_returns_correct_client(
+    populated_manager, client_id, expected_value
+):
+    """Verify that find_client() returns the correct client."""
+
+    # Act
+    client = populated_manager.find_client(client_id)
+    result = client.name
+
+    # Assert
+    assert client is not None
+    assert result == expected_value
+
+
+@pytest.mark.parametrize(
+    "session_id, expected_value",
+    [
+        (1, "Legs"),
+        (2, "Push"),
+        (3, "Pull"),
+    ],
+)
+def test_find_session_returns_correct_session(
+    populated_manager, session_id, expected_value
+):
+    """Verify that find_session() returns the correct session."""
+
+    # Act
+    session = populated_manager.find_session(session_id)
+    result = session.title
+
+    # Assert
+    assert session is not None
+    assert result == expected_value
+
+
+@pytest.mark.parametrize(
+    "client_id",
+    [99, 100, 999],
+)
+def test_find_client_returns_none_for_missing_client(populated_manager, client_id):
+    """Verify that find_client() returns None if client does not exist."""
+
+    # Act
+    result = populated_manager.find_client(client_id)
+
+    # Assert
+    assert result is None
+
+
+@pytest.mark.parametrize("session_id", [99, 100, 999])
+def test_find_session_returns_none_for_missing_session(populated_manager, session_id):
+    """Verify that find_session() returns None if session does not exist."""
+
+    # Act
+    result = populated_manager.find_session(session_id)
+
+    # Assert
+    assert result is None
+
+
+@pytest.mark.parametrize(
+    "trainer_id, expected_value",
+    [
+        (1, "Coach JB"),
+        (2, "Coach Eva"),
+        (3, "Coach Marcia"),
+    ],
+)
+def test_find_trainer_returns_correct_trainer(
+    populated_manager, trainer_id, expected_value
+):
+    """Verify the find_trainer() returns the correct Trainer instance."""
+
+    # Act
+    trainer = populated_manager.find_trainer(trainer_id)
+    result = trainer.name
+
+    # Assert
+    assert trainer is not None
+    assert result == expected_value
+
+
+@pytest.mark.parametrize(
+    "trainer_id",
+    [99, 100, 999],
+)
+def test_find_trainer_returns_none_for_missing_trainer(populated_manager, trainer_id):
+    """Verify that find_trainer() returns None if trainer does not exist."""
+
+    # Act
+    result = populated_manager.find_trainer(trainer_id)
+
+    # Assert
+    assert result is None
