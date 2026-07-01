@@ -136,3 +136,27 @@ def test_client_count_returns_correct_count(populated_manager):
 
     # Assert
     assert client_count == expected_value
+
+
+def test_completed_session_count_increases_after_assignment(
+    manager, make_session, make_client
+):
+    """Verify that completed_session_count() increases after a session is assigned then marked complete."""
+
+    # Arrange
+    manager.add_session(make_session(1, "Cardio"))
+
+    manager.add_client(make_client(1, "John"))
+    expected_count_before = 0
+    expected_count_after = 1
+
+    # Act
+    manager.assign_session(1, 1)
+    session = manager.find_session(1)
+    completed_session_count_before = manager.completed_session_count()
+    session.complete()
+    completed_session_count_after = manager.completed_session_count()
+
+    # Assert
+    assert completed_session_count_before == expected_count_before
+    assert completed_session_count_after == expected_count_after
