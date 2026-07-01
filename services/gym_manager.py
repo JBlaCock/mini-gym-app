@@ -61,3 +61,10 @@ class GymManager:
             (trainer for trainer in self.trainers if trainer.trainer_id == trainer_id),
             None,
         )
+
+    def completed_session_count(self):
+        """Return the amount of completed sessions."""
+
+        completed_sessions = [session for session in self.sessions if session.completed]
+
+        return len(completed_sessions)

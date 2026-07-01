@@ -106,3 +106,20 @@ def test_find_trainer_returns_none_for_missing_trainer(populated_manager, traine
 
     # Assert
     assert result is None
+
+
+def test_completed_session_count_returns_correct_count(populated_manager):
+    """Verify that completed_session_count() returns the correct count for sessions."""
+
+    # Arrange
+    leg_session = populated_manager.find_session(1)
+    push_session = populated_manager.find_session(2)
+    expected_completed_session_count = 2
+
+    # Act
+    leg_session.complete()
+    push_session.complete()
+    completed_session_count = populated_manager.completed_session_count()
+
+    # Assert
+    assert completed_session_count == expected_completed_session_count
