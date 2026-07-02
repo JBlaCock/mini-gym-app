@@ -164,3 +164,60 @@ def test_completed_session_count_increases_after_assignment(
     # Assert
     assert completed_session_count_before == expected_count_before
     assert completed_session_count_after == expected_count_after
+
+
+def test_assign_session_adds_session_to_client_record(
+    manager, make_client, make_session
+):
+    """Verify that assign_session() correctly adds Session instance to client's session record."""
+
+    # Arrange
+    manager.add_client(make_client(1, "John"))
+    manager.add_session(make_session(1, "Legs"))
+    expected_value = "Legs"
+
+    # Act
+    manager.assign_session(1, 1)
+    client = manager.find_client(1)
+    client_session = client.sessions[0]
+    result = client_session.title
+
+    # Assert
+    assert len(client.sessions) == 1
+    assert result == expected_value
+
+
+@pytest.mark.parametrize(
+    "client_id, session_id",
+    [
+        (99, 1),
+        (500, 2),
+        (999, 3),
+    ],
+)
+def test_assign_session_propagates_client_not_found_error(
+    populated_manager, client_id, session_id
+):
+    """Verify that assign_session() propagates ClientNotFoundError if client cannot be found."""
+
+    # Act / Assert
+    with pytest.raises(ClientNotFoundError, match="Client not found."):
+        populated_manager.assign_session(client_id, session_id)
+
+
+@pytest.mark.parametrize(
+    "client_id, session_id",
+    [
+        (1, 99),
+        (2, 500),
+        (3, 999),
+    ],
+)
+def test_assign_session_propagates_session_not_found_error(
+    populated_manager, client_id, session_id
+):
+    """Verify that assign_session() propagates SessionNotFoundError if session cannot be found."""
+
+    # Act / Assert
+    with pytest.raises(SessionNotFoundError, match="Session not found."):
+        populated_manager.assign_session(client_id, session_id)
