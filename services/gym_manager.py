@@ -2,6 +2,7 @@
 
 from models.client import Client
 from models.session import Session
+from services.exceptions import ClientNotFoundError, SessionNotFoundError
 
 
 class GymManager:
@@ -23,29 +24,33 @@ class GymManager:
 
     def find_client(self, client_id):
         """Find client by ID."""
-        return next(
+        client = next(
             (client for client in self.clients if client.client_id == client_id),
             None,
         )
 
+        if client is None:
+            raise ClientNotFoundError("Client not found.")
+
+        return client
+
     def find_session(self, session_id):
         """Find session by ID."""
-        return next(
+        session = next(
             (session for session in self.sessions if session.session_id == session_id),
             None,
         )
+
+        if session is None:
+            raise SessionNotFoundError("Session not found.")
+
+        return session
 
     def assign_session(self, client_id, session_id):
         """Assign a session to a client."""
 
         client = self.find_client(client_id)
         session = self.find_session(session_id)
-
-        if client is None:
-            raise ValueError("Client not found.")
-
-        if session is None:
-            raise ValueError("Session not found.")
 
         client.add_session(session)
 

@@ -1,0 +1,9 @@
+"""Custom exceptions for the gym manager."""
+
+
+class ClientNotFoundError(Exception):
+    """Raised when a client cannot be found."""
+
+
+class SessionNotFoundError(Exception):
+    """Raised when a session cannot be found."""

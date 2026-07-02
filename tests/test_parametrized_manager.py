@@ -2,6 +2,8 @@
 
 import pytest
 
+from services.exceptions import ClientNotFoundError, SessionNotFoundError
+
 
 @pytest.mark.parametrize(
     "client_id, expected_value",
@@ -51,25 +53,23 @@ def test_find_session_returns_correct_session(
     "client_id",
     [99, 100, 999],
 )
-def test_find_client_returns_none_for_missing_client(populated_manager, client_id):
-    """Verify that find_client() returns None if client does not exist."""
+def test_find_client_raises_exception_for_missing_client(populated_manager, client_id):
+    """Verify that find_client() raises ClientNotFoundError if client does not exist."""
 
-    # Act
-    result = populated_manager.find_client(client_id)
-
-    # Assert
-    assert result is None
+    # Act / Assert
+    with pytest.raises(ClientNotFoundError, match="Client not found."):
+        populated_manager.find_client(client_id)
 
 
 @pytest.mark.parametrize("session_id", [99, 100, 999])
-def test_find_session_returns_none_for_missing_session(populated_manager, session_id):
-    """Verify that find_session() returns None if session does not exist."""
+def test_find_session_raises_exception_for_missing_session(
+    populated_manager, session_id
+):
+    """Verify that find_session() raises SessionNotFoundError if session does not exist."""
 
-    # Act
-    result = populated_manager.find_session(session_id)
-
-    # Assert
-    assert result is None
+    # Act / Assert
+    with pytest.raises(SessionNotFoundError, match="Session not found."):
+        populated_manager.find_session(session_id)
 
 
 @pytest.mark.parametrize(
