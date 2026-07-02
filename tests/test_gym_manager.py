@@ -7,6 +7,7 @@ from services.exceptions import (
     ClientNotFoundError,
     SessionNotFoundError,
     TrainerNotFoundError,
+    ClientAlreadyAssignedError,
 )
 
 
@@ -291,3 +292,24 @@ def test_find_trainer_logs_warning_for_missing_trainer(caplog, populated_manager
 
     # Assert
     assert expected_value in caplog.text
+
+
+def test_assign_client_to_trainer_raises_client_already_assigned_error(
+    manager, make_client, make_trainer
+):
+    """Verify that assign_client_to_trainer() raises ClientAlreadyAssignedError if the client is already assigned."""
+
+    # Arrange
+    manager.add_client(make_client(1, "John"))
+    manager.add_trainer(make_trainer(1, "Coach JB"))
+    manager.add_trainer(make_trainer(2, "Coach Marcia"))
+
+    # Act
+    manager.assign_client_to_trainer(1, 1)
+
+    # Assert
+    with pytest.raises(
+        ClientAlreadyAssignedError,
+        match="Client already assigned to a trainer.",
+    ):
+        manager.assign_client_to_trainer(1, 2)

@@ -11,3 +11,7 @@ class SessionNotFoundError(Exception):
 
 class TrainerNotFoundError(Exception):
     """Raised when a trainer cannot be found."""
+
+
+class ClientAlreadyAssignedError(Exception):
+    """Raised when a client is already assigned to a trainer."""
