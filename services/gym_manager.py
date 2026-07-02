@@ -2,6 +2,8 @@
 
 from models.client import Client
 from models.session import Session
+from models.trainer import Trainer
+
 from services.exceptions import (
     ClientNotFoundError,
     SessionNotFoundError,
@@ -87,3 +89,11 @@ class GymManager:
         """Return the number of clients in the system."""
 
         return len(self.clients)
+
+    def assign_client_to_trainer(self, client_id, trainer_id):
+        """Assign a client to a trainer."""
+
+        client = self.find_client(client_id)
+        trainer = self.find_trainer(trainer_id)
+
+        trainer.add_client(client)

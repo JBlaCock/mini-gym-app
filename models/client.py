@@ -4,10 +4,11 @@
 class Client:
     """Represent a gym client."""
 
-    def __init__(self, client_id, name):
+    def __init__(self, client_id, name, trainer=None):
         """Initialize a client."""
         self.client_id = client_id
         self.name = name
+        self.trainer = trainer
         self.sessions = []
 
     def add_session(self, session):

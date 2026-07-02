@@ -221,3 +221,40 @@ def test_assign_session_propagates_session_not_found_error(
     # Act / Assert
     with pytest.raises(SessionNotFoundError, match="Session not found."):
         populated_manager.assign_session(client_id, session_id)
+
+
+def test_assign_client_to_trainer_adds_client_to_trainer(populated_manager):
+    """Verify that assign_client_to_trainer() adds client to trainer's clients record."""
+
+    # Arrange
+    expected_value = "John"
+
+    # Act
+    populated_manager.assign_client_to_trainer(1, 1)
+    trainer = populated_manager.find_trainer(1)
+    client = trainer.clients[0]
+    client_name = client.name
+
+    # Assert
+    assert len(trainer.clients) == 1
+    assert client_name == expected_value
+
+
+def test_assign_client_to_trainer_propagates_exception_for_missing_client(
+    populated_manager,
+):
+    """verify that assign_client_to_trainer() propagates ClientNotFoundError if client cannot be found."""
+
+    # Act / Assert
+    with pytest.raises(ClientNotFoundError):
+        populated_manager.assign_client_to_trainer(99, 1)
+
+
+def test_assign_client_to_trainer_propagates_exception_for_missing_trainer(
+    populated_manager,
+):
+    """Verify that assign_client_to_trainer() propagates TrainerNotFoundError if trainer cannot be found."""
+
+    # Act / Assert
+    with pytest.raises(TrainerNotFoundError):
+        populated_manager.assign_client_to_trainer(1, 99)

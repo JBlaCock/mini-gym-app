@@ -8,6 +8,12 @@ class Trainer:
         """Initialize a trainer."""
         self.trainer_id = trainer_id
         self.name = name
+        self.clients = []
+
+    def add_client(self, client):
+        """Add a client."""
+        client.trainer = self
+        self.clients.append(client)
 
     def summary(self):
         """Return trainer summary."""
