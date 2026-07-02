@@ -59,9 +59,9 @@ def populated_manager(make_client, make_session, make_trainer):
     manager.add_session(make_session(2, "Push"))
     manager.add_session(make_session(3, "Pull"))
 
-    manager.assign_session(1, 1)
-    manager.assign_session(2, 2)
-    manager.assign_session(3, 3)
+    manager.assign_session_to_client(1, 1)
+    manager.assign_session_to_client(2, 2)
+    manager.assign_session_to_client(3, 3)
 
     manager.add_trainer(make_trainer(1, "Coach JB"))
     manager.add_trainer(make_trainer(2, "Coach Eva"))

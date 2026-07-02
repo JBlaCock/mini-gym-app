@@ -1,6 +1,7 @@
 """This module defines tests for the GymManager class."""
 
 import pytest
+import logging
 
 from services.exceptions import (
     ClientNotFoundError,
@@ -155,7 +156,7 @@ def test_completed_session_count_increases_after_assignment(
     expected_count_after = 1
 
     # Act
-    manager.assign_session(1, 1)
+    manager.assign_session_to_client(1, 1)
     session = manager.find_session(1)
     completed_session_count_before = manager.completed_session_count()
     session.complete()
@@ -177,7 +178,7 @@ def test_assign_session_adds_session_to_client_record(
     expected_value = "Legs"
 
     # Act
-    manager.assign_session(1, 1)
+    manager.assign_session_to_client(1, 1)
     client = manager.find_client(1)
     client_session = client.sessions[0]
     result = client_session.title
@@ -195,14 +196,14 @@ def test_assign_session_adds_session_to_client_record(
         (999, 3),
     ],
 )
-def test_assign_session_propagates_client_not_found_error(
+def test_assign_session_to_client_propagates_client_not_found_error(
     populated_manager, client_id, session_id
 ):
-    """Verify that assign_session() propagates ClientNotFoundError if client cannot be found."""
+    """Verify that assign_session_to_client() propagates ClientNotFoundError if client cannot be found."""
 
     # Act / Assert
     with pytest.raises(ClientNotFoundError, match="Client not found."):
-        populated_manager.assign_session(client_id, session_id)
+        populated_manager.assign_session_to_client(client_id, session_id)
 
 
 @pytest.mark.parametrize(
@@ -213,14 +214,14 @@ def test_assign_session_propagates_client_not_found_error(
         (3, 999),
     ],
 )
-def test_assign_session_propagates_session_not_found_error(
+def test_assign_session_to_client_propagates_session_not_found_error(
     populated_manager, client_id, session_id
 ):
-    """Verify that assign_session() propagates SessionNotFoundError if session cannot be found."""
+    """Verify that assign_session_to_client() propagates SessionNotFoundError if session cannot be found."""
 
     # Act / Assert
     with pytest.raises(SessionNotFoundError, match="Session not found."):
-        populated_manager.assign_session(client_id, session_id)
+        populated_manager.assign_session_to_client(client_id, session_id)
 
 
 def test_assign_client_to_trainer_adds_client_to_trainer(populated_manager):
@@ -243,7 +244,7 @@ def test_assign_client_to_trainer_adds_client_to_trainer(populated_manager):
 def test_assign_client_to_trainer_propagates_exception_for_missing_client(
     populated_manager,
 ):
-    """verify that assign_client_to_trainer() propagates ClientNotFoundError if client cannot be found."""
+    """Verify that assign_client_to_trainer() propagates ClientNotFoundError if client cannot be found."""
 
     # Act / Assert
     with pytest.raises(ClientNotFoundError):
@@ -258,3 +259,35 @@ def test_assign_client_to_trainer_propagates_exception_for_missing_trainer(
     # Act / Assert
     with pytest.raises(TrainerNotFoundError):
         populated_manager.assign_client_to_trainer(1, 99)
+
+
+def test_assign_client_to_trainer_logs_info(caplog, populated_manager):
+    """Verify that assign_client_to_trainer() writes an INFO log."""
+
+    # Arrange
+    caplog.set_level(logging.INFO)
+    client_id = 1
+    trainer_id = 1
+    expected_value = f"Assigned client {client_id} to trainer {trainer_id}."
+
+    # Act
+    populated_manager.assign_client_to_trainer(client_id, trainer_id)
+
+    # Assert
+    assert expected_value in caplog.text
+
+
+def test_find_trainer_logs_warning_for_missing_trainer(caplog, populated_manager):
+    """Verify that find_trainer() writes a WARNING log if trainer cannot be found."""
+
+    # Arrange
+    caplog.set_level(logging.WARNING)
+    trainer_id = 99
+    expected_value = f"Trainer with ID {trainer_id} was not found."
+
+    # Act
+    with pytest.raises(TrainerNotFoundError):
+        populated_manager.find_trainer(trainer_id)
+
+    # Assert
+    assert expected_value in caplog.text

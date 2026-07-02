@@ -1,5 +1,7 @@
 """Gym manager."""
 
+import logging
+
 from models.client import Client
 from models.session import Session
 from models.trainer import Trainer
@@ -9,6 +11,8 @@ from services.exceptions import (
     SessionNotFoundError,
     TrainerNotFoundError,
 )
+
+logger = logging.getLogger(__name__)
 
 
 class GymManager:
@@ -36,6 +40,7 @@ class GymManager:
         )
 
         if client is None:
+            logger.warning(f"Client with ID {client_id} was not found.")
             raise ClientNotFoundError("Client not found.")
 
         return client
@@ -48,17 +53,19 @@ class GymManager:
         )
 
         if session is None:
+            logger.warning(f"Session with ID {session_id} was not found.")
             raise SessionNotFoundError("Session not found.")
 
         return session
 
-    def assign_session(self, client_id, session_id):
+    def assign_session_to_client(self, client_id, session_id):
         """Assign a session to a client."""
 
         client = self.find_client(client_id)
         session = self.find_session(session_id)
 
         client.add_session(session)
+        logger.info(f"Assigned session {session_id} to client {client_id}.")
 
     def add_trainer(self, trainer):
         """Add a trainer."""
@@ -74,6 +81,7 @@ class GymManager:
         )
 
         if trainer is None:
+            logger.warning(f"Trainer with ID {trainer_id} was not found.")
             raise TrainerNotFoundError("Trainer not found.")
 
         return trainer
@@ -97,3 +105,4 @@ class GymManager:
         trainer = self.find_trainer(trainer_id)
 
         trainer.add_client(client)
+        logger.info(f"Assigned client {client_id} to trainer {trainer_id}.")
