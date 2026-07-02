@@ -2,7 +2,11 @@
 
 import pytest
 
-from services.exceptions import ClientNotFoundError, SessionNotFoundError
+from services.exceptions import (
+    ClientNotFoundError,
+    SessionNotFoundError,
+    TrainerNotFoundError,
+)
 
 
 @pytest.mark.parametrize(
@@ -98,14 +102,14 @@ def test_find_trainer_returns_correct_trainer(
     "trainer_id",
     [99, 100, 999],
 )
-def test_find_trainer_returns_none_for_missing_trainer(populated_manager, trainer_id):
-    """Verify that find_trainer() returns None if trainer does not exist."""
+def test_find_trainer_raises_exception_for_missing_trainer(
+    populated_manager, trainer_id
+):
+    """Verify that find_trainer() raises TrainerNotFoundError if trainer does not exist."""
 
-    # Act
-    result = populated_manager.find_trainer(trainer_id)
-
-    # Assert
-    assert result is None
+    # Act / Assert
+    with pytest.raises(TrainerNotFoundError, match="Trainer not found."):
+        populated_manager.find_trainer(trainer_id)
 
 
 def test_completed_session_count_returns_correct_count(populated_manager):

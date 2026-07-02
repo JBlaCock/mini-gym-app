@@ -2,7 +2,11 @@
 
 from models.client import Client
 from models.session import Session
-from services.exceptions import ClientNotFoundError, SessionNotFoundError
+from services.exceptions import (
+    ClientNotFoundError,
+    SessionNotFoundError,
+    TrainerNotFoundError,
+)
 
 
 class GymManager:
@@ -62,10 +66,15 @@ class GymManager:
     def find_trainer(self, trainer_id):
         """Find trainer by ID."""
 
-        return next(
+        trainer = next(
             (trainer for trainer in self.trainers if trainer.trainer_id == trainer_id),
             None,
         )
+
+        if trainer is None:
+            raise TrainerNotFoundError("Trainer not found.")
+
+        return trainer
 
     def completed_session_count(self):
         """Return the amount of completed sessions."""

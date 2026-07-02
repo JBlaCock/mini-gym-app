@@ -7,3 +7,7 @@ class ClientNotFoundError(Exception):
 
 class SessionNotFoundError(Exception):
     """Raised when a session cannot be found."""
+
+
+class TrainerNotFoundError(Exception):
+    """Raised when a trainer cannot be found."""
