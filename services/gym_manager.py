@@ -11,6 +11,7 @@ from services.exceptions import (
     SessionNotFoundError,
     TrainerNotFoundError,
     ClientAlreadyAssignedError,
+    SessionAlreadyAssignedError,
 )
 
 logger = logging.getLogger(__name__)
@@ -64,6 +65,12 @@ class GymManager:
 
         client = self.find_client(client_id)
         session = self.find_session(session_id)
+
+        if session in client.sessions:
+            logger.warning(
+                f"Session {session_id} already assigned to client {client_id}."
+            )
+            raise SessionAlreadyAssignedError("Session already assigned to client.")
 
         client.add_session(session)
         logger.info(f"Assigned session {session_id} to client {client_id}.")

@@ -8,6 +8,7 @@ from services.exceptions import (
     SessionNotFoundError,
     TrainerNotFoundError,
     ClientAlreadyAssignedError,
+    SessionAlreadyAssignedError,
 )
 
 
@@ -313,3 +314,23 @@ def test_assign_client_to_trainer_raises_client_already_assigned_error(
         match="Client already assigned to a trainer.",
     ):
         manager.assign_client_to_trainer(1, 2)
+
+
+def test_assign_session_to_client_raises_exception_for_already_assigned_session(
+    manager, make_session, make_client
+):
+    """Verify that assign_session_to_client() raises SessionAlreadyAssignedError for already assigned session."""
+
+    # Arrange
+    manager.add_session(make_session(1, "Legs"))
+    manager.add_client(make_client(1, "John"))
+
+    # Act
+    manager.assign_session_to_client(1, 1)
+
+    # Assert
+    with pytest.raises(
+        SessionAlreadyAssignedError,
+        match="Session already assigned to client.",
+    ):
+        manager.assign_session_to_client(1, 1)
