@@ -169,10 +169,10 @@ def test_completed_session_count_increases_after_assignment(
     assert completed_session_count_after == expected_count_after
 
 
-def test_assign_session_adds_session_to_client_record(
+def test_assign_session_to_client_adds_session_to_client_record(
     manager, make_client, make_session
 ):
-    """Verify that assign_session() correctly adds Session instance to client's session record."""
+    """Verify that assign_session_to_client() correctly adds a Session instance to the client's session record."""
 
     # Arrange
     manager.add_client(make_client(1, "John"))
@@ -241,6 +241,7 @@ def test_assign_client_to_trainer_adds_client_to_trainer(populated_manager):
     # Assert
     assert len(trainer.clients) == 1
     assert client_name == expected_value
+    assert client.trainer is trainer
 
 
 def test_assign_client_to_trainer_propagates_exception_for_missing_client(
