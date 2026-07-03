@@ -20,21 +20,21 @@ logger = logging.getLogger(__name__)
 class GymManager:
     """Manage clients and sessions."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize manager."""
-        self.clients = []
-        self.sessions = []
-        self.trainers = []
+        self.clients: list[Client] = []
+        self.sessions: list[Session] = []
+        self.trainers: list[Trainer] = []
 
-    def add_client(self, client):
+    def add_client(self, client: Client) -> None:
         """Add a client."""
         self.clients.append(client)
 
-    def add_session(self, session):
+    def add_session(self, session: Session) -> None:
         """Add a session."""
         self.sessions.append(session)
 
-    def find_client(self, client_id):
+    def find_client(self, client_id: int) -> Client:
         """Find client by ID."""
         client = next(
             (client for client in self.clients if client.client_id == client_id),
@@ -47,7 +47,7 @@ class GymManager:
 
         return client
 
-    def find_session(self, session_id):
+    def find_session(self, session_id: int) -> Session:
         """Find session by ID."""
         session = next(
             (session for session in self.sessions if session.session_id == session_id),
@@ -60,7 +60,7 @@ class GymManager:
 
         return session
 
-    def assign_session_to_client(self, client_id, session_id):
+    def assign_session_to_client(self, client_id: int, session_id: int) -> None:
         """Assign a session to a client."""
 
         client = self.find_client(client_id)
@@ -75,12 +75,12 @@ class GymManager:
         client.add_session(session)
         logger.info(f"Assigned session {session_id} to client {client_id}.")
 
-    def add_trainer(self, trainer):
+    def add_trainer(self, trainer: Trainer) -> None:
         """Add a trainer."""
 
         self.trainers.append(trainer)
 
-    def find_trainer(self, trainer_id):
+    def find_trainer(self, trainer_id: int) -> Trainer:
         """Find trainer by ID."""
 
         trainer = next(
@@ -94,19 +94,19 @@ class GymManager:
 
         return trainer
 
-    def completed_session_count(self):
+    def completed_session_count(self) -> int:
         """Return the amount of completed sessions."""
 
         completed_sessions = [session for session in self.sessions if session.completed]
 
         return len(completed_sessions)
 
-    def client_count(self):
+    def client_count(self) -> int:
         """Return the number of clients in the system."""
 
         return len(self.clients)
 
-    def assign_client_to_trainer(self, client_id, trainer_id):
+    def assign_client_to_trainer(self, client_id: int, trainer_id: int) -> None:
         """Assign a client to a trainer."""
 
         client = self.find_client(client_id)
