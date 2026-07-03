@@ -1,20 +1,24 @@
 """Session model."""
 
+from __future__ import annotations
+
+from typing import Any
+
 
 class Session:
     """Represent a training session."""
 
-    def __init__(self, session_id, title, completed=False):
+    def __init__(self, session_id: int, title: str, completed: bool = False) -> None:
         """Initialize a session."""
-        self.session_id = session_id
-        self.title = title
-        self.completed = completed
+        self.session_id: int = session_id
+        self.title: str = title
+        self.completed: bool = completed
 
-    def complete(self):
+    def complete(self) -> None:
         """Mark the session complete."""
         self.completed = True
 
-    def to_dict(self):
+    def to_dict(self) -> dict[str, Any]:
         """Transform a session object into a dictionary."""
 
         return {
@@ -24,7 +28,7 @@ class Session:
         }
 
     @staticmethod
-    def from_dict(session_data):
+    def from_dict(session_data: dict[str, Any]) -> Session:
         """Transfrom a session dictionary into a Session instance"""
 
         return Session(
