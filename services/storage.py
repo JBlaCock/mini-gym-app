@@ -3,13 +3,15 @@
 import json
 from pathlib import Path
 
+from typing import Any
+
 from services.gym_manager import GymManager
 from models.client import Client
 from models.session import Session
 from models.trainer import Trainer
 
 
-def manager_to_dict(manager):
+def manager_to_dict(manager: GymManager) -> dict[str, Any]:
     """Transform a GymManager instance into a dictionary."""
 
     return {
@@ -19,7 +21,7 @@ def manager_to_dict(manager):
     }
 
 
-def save_gym(manager, file_path):
+def save_gym(manager: GymManager, file_path: str | Path) -> None:
     """Save the gym manager's clients and sessions to a JSON file."""
 
     file_path = Path(file_path)
@@ -31,8 +33,11 @@ def save_gym(manager, file_path):
         json.dump(manager_data, file, indent=4)
 
 
-def load_gym(file_path):
+def load_gym(file_path: str | Path) -> GymManager:
     """Load gym data into memory."""
+
+    file_path = Path(file_path)
+
     try:
         with open(file_path, "r", encoding="utf-8") as file:
             gym_data = json.load(file)
@@ -49,7 +54,7 @@ def load_gym(file_path):
                 manager.add_trainer(Trainer.from_dict(trainer))
 
             for client in manager.clients:
-                restored_sessions = []
+                restored_sessions: list[Session] = []
 
                 for session_id in client.sessions:
                     session = manager.find_session(session_id)
@@ -60,7 +65,7 @@ def load_gym(file_path):
                 client.sessions = restored_sessions
 
             for trainer in manager.trainers:
-                restored_clients = []
+                restored_clients: list[Client] = []
 
                 for client_id in trainer.clients:
                     client = manager.find_client(client_id)
