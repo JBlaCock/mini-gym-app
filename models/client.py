@@ -24,6 +24,7 @@ class Client:
         return {
             "client_id": self.client_id,
             "name": self.name,
+            "trainer_id": self.trainer.trainer_id if self.trainer else None,
             "sessions": [session.session_id for session in self.sessions],
         }
 
@@ -37,6 +38,7 @@ class Client:
             client_data["name"],
         )
 
+        client.trainer = client_data["trainer_id"]
         client.sessions = client_data["sessions"]
 
         return client

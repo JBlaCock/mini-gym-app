@@ -104,3 +104,31 @@ def test_save_gym_creates_missing_parent_directories(populated_manager, tmp_path
     assert isinstance(loaded_session, Session)
     assert loaded_session.title == expected_loaded_session_title
     assert trainer_count == expected_trainer_count
+
+
+def test_save_and_load_gym_restores_assigned_client(
+    manager, make_client, make_trainer, tmp_path
+):
+    """Verify that save_gym() and load_gym() restores assigned client correctly."""
+
+    # Arrange
+    manager.add_client(make_client(1, "John"))
+    manager.add_trainer(make_trainer(1, "Coach JB"))
+    expected_client_name = "John"
+    expected_coach_name = "Coach JB"
+
+    test_path = tmp_path / "gym.json"
+
+    # Act
+    manager.assign_client_to_trainer(1, 1)
+    save_gym(manager, test_path)
+    loaded_manager = load_gym(test_path)
+    loaded_client = loaded_manager.trainers[0].clients[0]
+    client = loaded_manager.find_client(1)
+    trainer = loaded_manager.find_trainer(1)
+
+    # Assert
+    assert loaded_client.name == expected_client_name
+    assert loaded_client.trainer.name == expected_coach_name
+    assert client.trainer is trainer
+    assert trainer.clients[0] is client

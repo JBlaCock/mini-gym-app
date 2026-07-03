@@ -59,6 +59,16 @@ def load_gym(file_path):
 
                 client.sessions = restored_sessions
 
+            for trainer in manager.trainers:
+                restored_clients = []
+
+                for client_id in trainer.clients:
+                    client = manager.find_client(client_id)
+                    restored_clients.append(client)
+                    client.trainer = trainer
+
+                trainer.clients = restored_clients
+
             return manager
 
     except (FileNotFoundError, json.decoder.JSONDecodeError):

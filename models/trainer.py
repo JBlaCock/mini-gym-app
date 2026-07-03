@@ -25,10 +25,15 @@ class Trainer:
         return {
             "trainer_id": self.trainer_id,
             "name": self.name,
+            "clients": [client.client_id for client in self.clients],
         }
 
     @staticmethod
     def from_dict(trainer_data):
         """Convert a dictionary into a Trainer instance."""
 
-        return Trainer(trainer_data["trainer_id"], trainer_data["name"])
+        trainer = Trainer(trainer_data["trainer_id"], trainer_data["name"])
+
+        trainer.clients = trainer_data["clients"]
+
+        return trainer
