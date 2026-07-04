@@ -2,6 +2,7 @@
 
 from models.session import Session
 from services.storage import save_gym, load_gym, manager_to_dict
+from services.gym_manager import GymManager
 
 
 def test_save_and_load_gym_restores_data(populated_manager, tmp_path):
@@ -132,3 +133,20 @@ def test_save_and_load_gym_restores_assigned_client(
     assert loaded_client.trainer.name == expected_coach_name
     assert client.trainer is trainer
     assert trainer.clients[0] is client
+
+
+def test_load_gym_returns_empty_manager_for_invalid_json(tmp_path):
+    """Verify that load_gym() returns an empty GymManager instance for invalid JSON file."""
+
+    # Arrange
+    invalid_json_file = tmp_path / "broken_gym.json"
+    invalid_json_file.write_text("{ this is not valid json : [ }")
+
+    # Act
+    manager = load_gym(invalid_json_file)
+
+    # Assert
+    assert isinstance(manager, GymManager)
+    assert manager.clients == []
+    assert manager.sessions == []
+    assert manager.trainers == []
