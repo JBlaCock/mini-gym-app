@@ -9,6 +9,9 @@ from services.exceptions import (
     TrainerNotFoundError,
     ClientAlreadyAssignedError,
     SessionAlreadyAssignedError,
+    ClientAlreadyExistsError,
+    SessionAlreadyExistsError,
+    TrainerAlreadyExistsError,
 )
 
 
@@ -335,3 +338,57 @@ def test_assign_session_to_client_raises_exception_for_already_assigned_session(
         match="Session already assigned to client.",
     ):
         manager.assign_session_to_client(1, 1)
+
+
+@pytest.mark.parametrize(
+    "client_id, name",
+    [
+        (1, "Max"),
+        (2, "Cara"),
+        (3, "Sally"),
+    ],
+)
+def test_add_client_raises_client_already_exists_error(
+    populated_manager, client_id, name, make_client
+):
+    """Verify that add_client() raises ClientAlreadyExistsError when adding a client with an existing ID."""
+
+    # Act / Assert
+    with pytest.raises(ClientAlreadyExistsError):
+        populated_manager.add_client(make_client(client_id, name))
+
+
+@pytest.mark.parametrize(
+    "trainer_id, name",
+    [
+        (1, "Coach Noah"),
+        (2, "Coach Jessica"),
+        (3, "Coach Jack"),
+    ],
+)
+def test_add_trainer_raises_trainer_already_exists_error(
+    populated_manager, trainer_id, name, make_trainer
+):
+    """Verify that add_trainer() raises TrainerAlreadyExistsError when adding a trainer with an existing ID."""
+
+    # Act / Assert
+    with pytest.raises(TrainerAlreadyExistsError):
+        populated_manager.add_trainer(make_trainer(trainer_id, name))
+
+
+@pytest.mark.parametrize(
+    "session_id, title",
+    [
+        (1, "Strecth"),
+        (2, "Pilates"),
+        (3, "Yoga"),
+    ],
+)
+def test_add_session_raises_session_already_exists_error(
+    populated_manager, session_id, title, make_session
+):
+    """Verify that add_session() raises SessionAlreadyExistsError when adding a session with an existing ID."""
+
+    # Act / Assert
+    with pytest.raises(SessionAlreadyExistsError):
+        populated_manager.add_session(make_session(session_id, title))

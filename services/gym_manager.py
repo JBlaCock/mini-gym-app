@@ -12,6 +12,9 @@ from services.exceptions import (
     TrainerNotFoundError,
     ClientAlreadyAssignedError,
     SessionAlreadyAssignedError,
+    ClientAlreadyExistsError,
+    SessionAlreadyExistsError,
+    TrainerAlreadyExistsError,
 )
 
 logger = logging.getLogger(__name__)
@@ -28,11 +31,29 @@ class GymManager:
 
     def add_client(self, client: Client) -> None:
         """Add a client."""
+
+        if any(
+            existing_client.client_id == client.client_id
+            for existing_client in self.clients
+        ):
+            logger.warning(f"Client with ID {client.client_id} already exists.")
+            raise ClientAlreadyExistsError("Client already exists.")
+
         self.clients.append(client)
+        logger.info(f"Added client with ID {client.client_id}.")
 
     def add_session(self, session: Session) -> None:
         """Add a session."""
+
+        if any(
+            existing_session.session_id == session.session_id
+            for existing_session in self.sessions
+        ):
+            logger.warning(f"Session with ID {session.session_id} already exists.")
+            raise SessionAlreadyExistsError("Session already exists.")
+
         self.sessions.append(session)
+        logger.info(f"Added session with ID {session.session_id}.")
 
     def find_client(self, client_id: int) -> Client:
         """Find client by ID."""
@@ -78,7 +99,15 @@ class GymManager:
     def add_trainer(self, trainer: Trainer) -> None:
         """Add a trainer."""
 
+        if any(
+            existing_trainer.trainer_id == trainer.trainer_id
+            for existing_trainer in self.trainers
+        ):
+            logger.warning(f"Trainer with ID {trainer.trainer_id} already exists.")
+            raise TrainerAlreadyExistsError("Trainer already exists.")
+
         self.trainers.append(trainer)
+        logger.info(f"Added trainer with ID {trainer.trainer_id}.")
 
     def find_trainer(self, trainer_id: int) -> Trainer:
         """Find trainer by ID."""

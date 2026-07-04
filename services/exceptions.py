@@ -19,3 +19,15 @@ class ClientAlreadyAssignedError(Exception):
 
 class SessionAlreadyAssignedError(Exception):
     """Raised when a session is already assigned to a client."""
+
+
+class ClientAlreadyExistsError(Exception):
+    """Raised when a client already exists."""
+
+
+class TrainerAlreadyExistsError(Exception):
+    """Raised when a trainer already exists."""
+
+
+class SessionAlreadyExistsError(Exception):
+    """Raised when a session already exists."""
