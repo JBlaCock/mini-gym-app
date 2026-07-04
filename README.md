@@ -55,4 +55,11 @@ Application data is persisted in JSON format using the `services/storage.py` mod
 
 ## Testing
 
+The project uses `pytest` for automated unit testing. Tests cover business rules, serialization, logging, lookups, and custom exceptions. The test suite helps ensure the application remains stable as new features are added and verifies that business rules are enforced correctly.
+
 ## Future Improvements
+
+- Richer command-line interface.
+- Database persistence instead of JSON.
+- Additional business rules.
+- Expanded test coverage.
