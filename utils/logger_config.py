@@ -3,7 +3,7 @@
 import logging
 
 
-def setup_logger():
+def setup_logger() -> logging.Logger:
     """Configure the logger."""
 
     logging.basicConfig(

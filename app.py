@@ -10,14 +10,14 @@ from services.storage import save_gym, load_gym
 from utils.logger_config import setup_logger
 
 
-def main():
+def main() -> None:
     """Run the mini gym application."""
 
     logger = setup_logger()
 
     logger.info("Starting Mini Gym App.")
 
-    file_path = "data/gym.json"
+    file_path: str = "data/gym.json"
 
     session = Session(1, "Legs")
     client = Client(1, "John")
