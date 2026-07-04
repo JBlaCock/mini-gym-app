@@ -3,6 +3,7 @@
         {
             "client_id": 1,
             "name": "John",
+            "trainer_id": null,
             "sessions": [
                 1
             ]
@@ -14,5 +15,6 @@
             "title": "Legs",
             "completed": false
         }
-    ]
+    ],
+    "trainers": []
 }

@@ -1,50 +1,64 @@
-"""Application entry point for the mini gym app."""
+"""Application entry point for the Mini Gym App."""
 
-from models.session import Session
-from models.client import Client
-from models.trainer import Trainer
-
-from services.gym_manager import GymManager
-from services.storage import save_gym, load_gym
-
+from services.storage import load_gym, save_gym
 from utils.logger_config import setup_logger
 
 
 def main() -> None:
-    """Run the mini gym application."""
+    """Run the Mini Gym application."""
 
     logger = setup_logger()
-
     logger.info("Starting Mini Gym App.")
 
-    file_path: str = "data/gym.json"
+    file_path = "data/gym.json"
+    manager = load_gym(file_path)
 
-    session = Session(1, "Legs")
-    client = Client(1, "John")
-    client.add_session(session)
+    client_count = len(manager.clients)
+    trainer_count = len(manager.trainers)
+    session_count = len(manager.sessions)
 
-    manager = GymManager()
-    manager.add_client(client)
-    manager.add_session(session)
+    if client_count == trainer_count == session_count == 0:
+        print("No existing data found. Starting with an empty gym.")
+        logger.warning("Started Mini Gym App with an empty manager.")
+    else:
+        print(
+            f"Loaded {client_count} clients, "
+            f"{trainer_count} trainers, "
+            f"{session_count} sessions."
+        )
 
-    save_gym(manager, file_path)
-    logger.info("Gym data saved.")
+    while True:
+        print("\nMini Gym App")
+        print("1. Add Client")
+        print("2. Add Trainer")
+        print("3. Add Session")
+        print("4. Save")
+        print("5. Exit")
 
-    loaded_manager = load_gym(file_path)
-    logger.info("Gym data loaded.")
+        choice = input("\nChoose an option: ").strip()
 
-    print(f"Client count: {len(loaded_manager.clients)}")
-    print(f"Session count: {len(loaded_manager.sessions)}")
+        if choice == "1":
+            print("Not implemented yet.")
 
-    trainer = Trainer(1, "Coach Mike")
-    trainer_dict = trainer.to_dict()
-    trainer_obj = Trainer.from_dict(trainer_dict)
-    print(trainer_obj.summary())
+        elif choice == "2":
+            print("Not implemented yet.")
 
-    empty_manager = load_gym("does_not_exist.json")
+        elif choice == "3":
+            print("Not implemented yet.")
 
-    print(f"Empty manager client count: {len(empty_manager.clients)}")
-    print(f"Empty manager session count: {len(empty_manager.sessions)}")
+        elif choice == "4":
+            save_gym(manager, file_path)
+            print("Gym data saved.")
+            logger.info("Gym data saved.")
+
+        elif choice == "5":
+            save_gym(manager, file_path)
+            logger.info("Closing Mini Gym App.")
+            print("Goodbye!")
+            break
+
+        else:
+            print("Invalid option. Please try again.")
 
 
 if __name__ == "__main__":
